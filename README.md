@@ -2,6 +2,8 @@
 
 Haces una tarea en el navegador una vez mientras la explicas en voz alta. El grabador la convierte en una habilidad con formato `SKILL.md` que otro agente puede ejecutar con valores distintos.
 
+**Demo:** https://grabador-de-habilidades.vercel.app
+
 ![La página con el portal de práctica, el panel de grabación y la habilidad generada](docs/captura.png)
 
 ## Qué incluye
@@ -80,7 +82,7 @@ No están automatizados el micrófono real, el aviso de permisos de Chrome ni la
 
 ## Despliegue
 
-En [vercel.com/new](https://vercel.com/new) importa este repositorio y pulsa Deploy. `vercel.json` ya trae el comando, la carpeta de salida y las cabeceras de seguridad. No hay variables de entorno.
+Está en Vercel y cada push a `main` se publica solo. Para desplegar una copia, impórtala en [vercel.com/new](https://vercel.com/new): `vercel.json` ya trae el comando, la carpeta de salida y las cabeceras de seguridad. No hay variables de entorno.
 
 ## Límites conocidos
 
