@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8" /><title>Grabador de habilidades</title><link rel="stylesheet" href="panel.css" /></head>
+<body>
+<section id="inicio">
+  <h1>Graba una tarea</h1>
+  <p>Ve a la página donde la haces, ponle nombre y explica cada paso en voz alta mientras lo haces.</p>
+  <label>Qué tarea es<input id="titulo" placeholder="Descargar la factura del mes" maxlength="80" /></label>
+  <label class="linea"><input type="checkbox" id="voz" checked />Usar el micrófono</label>
+  <button id="grabar" class="rec">Grabar esta pestaña</button>
+  <p class="nota">Chrome transcribe la voz con el servicio de Google. No digas contraseñas: la narración se conserva.</p>
+</section>
+<section id="grabando" hidden>
+  <div class="estado" role="status"><i></i>Grabando<b id="reloj">0:00</b></div>
+  <p id="cuenta"></p>
+  <p id="oido"></p>
+  <form id="notas"><label>Nota<input id="nota" autocomplete="off" placeholder="El mes cambia cada vez" /></label><button>Agregar</button></form>
+  <button id="marcar" aria-pressed="false">Marcar un dato como resultado</button>
+  <button id="terminar" class="rec">Terminar</button>
+</section>
+<section id="listo" hidden>
+  <h1>Habilidad lista</h1>
+  <p id="resumen"></p>
+  <ul id="parametros"></ul>
+  <button id="descargar" class="rec">Descargar habilidad</button>
+  <button id="grabacion">Guardar la grabación</button>
+  <p class="nota">Guarda la grabación si quieres editar los pasos o cambiar los parámetros en la página del grabador, con «Abrir una grabación».</p>
+  <button id="otra">Grabar otra</button>
+</section>
+<p id="error" role="alert"></p>
+<script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules
+dist
+web/public/extension.zip
+test-results
+playwright-report
+.vercel
+.env*
+dist-extension*

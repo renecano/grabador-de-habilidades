@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Grabador de habilidades",
+  "version": "0.1.0",
+  "description": "Graba una tarea mientras la narras y conviértela en una habilidad para tu agente.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "storage", "tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Abrir el grabador" },
+  "icons": { "128": "icono.png" }
+}
