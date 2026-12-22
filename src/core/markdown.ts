@@ -24,7 +24,8 @@ export function renderSkill(draft: Draft): string {
     `name: ${draft.name}`,
     `description: ${yaml(draft.description)}`,
     `compatibility: ${yaml("Necesita Node 20 o posterior, Playwright con Chromium y acceso a " + clip(hosts.join(", ") || "la web", 300))}`,
-    `metadata: ${JSON.stringify({ openclaw: { requires: { bins: ["node"] } } })}`,
+    // En bloque: el validador oficial de agentskills.io rechaza el YAML con llaves.
+    "metadata:", "  openclaw:", "    requires:", "      bins:", "        - node",
     "---",
     "",
     `# ${inline(draft.title)}`,
