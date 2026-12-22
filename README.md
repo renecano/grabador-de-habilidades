@@ -1,36 +1,36 @@
-# Grabador de habilidades
+# Grabador de habilidades (skill recorder)
 
-Haces una tarea en el navegador una vez mientras la explicas en voz alta. El grabador la convierte en una habilidad con formato `SKILL.md` que otro agente puede ejecutar con valores distintos.
+You do a task in the browser once while explaining it out loud. The recorder turns it into a skill in `SKILL.md` format that another agent can run with different values. The interface is in Spanish.
 
 **Demo:** https://grabador-de-habilidades.vercel.app
 
-![La página con el portal de práctica, el panel de grabación y la habilidad generada](docs/captura.png)
+![The page with the practice portal, the recording panel and the generated skill](docs/captura.png)
 
-## Qué incluye
+## What it includes
 
-| Pieza | Qué hace | Dónde vive |
+| Piece | What it does | Where it lives |
 | --- | --- | --- |
-| Web | Demo con un portal de práctica, editor de la habilidad y descarga | `web/`, se despliega en Vercel |
-| Extensión de Chrome | Graba en cualquier sitio, desde el panel lateral | `extension/`, se descarga desde la web |
-| Compilador | Convierte acciones y narración en `SKILL.md` y `steps.json` | `src/core/` |
-| Ejecutor | Repite la tarea con Playwright | `src/runner/run.mjs`, va dentro de cada habilidad |
+| Web | Demo with a practice portal, skill editor and download | `web/`, deployed on Vercel |
+| Chrome extension | Records on any site, from the side panel | `extension/`, downloaded from the web page |
+| Compiler | Turns actions and narration into `SKILL.md` and `steps.json` | `src/core/` |
+| Runner | Repeats the task with Playwright | `src/runner/run.mjs`, shipped inside each skill |
 
-La web sola no puede grabar otros sitios, porque el navegador aísla cada página. Por eso existe la extensión. La demo desplegada cubre el ciclo completo (grabar, editar, repetir y descargar) dentro del portal de práctica.
+The web page alone cannot record other sites, because the browser isolates each page. That is why the extension exists. The deployed demo covers the full cycle (record, edit, replay and download) inside the practice portal.
 
-## Probarlo
+## Try it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre `http://localhost:5173`. La voz funciona en Chrome y Edge; en los demás navegadores se narra por escrito.
+Open `http://localhost:5173`. Voice works in Chrome and Edge; in other browsers you narrate in writing.
 
-Para usar la extensión, ejecuta `npm run build:extension`, abre `chrome://extensions`, activa el modo de desarrollador y carga la carpeta `dist-extension`.
+To use the extension, run `npm run build:extension`, open `chrome://extensions`, turn on developer mode and load the `dist-extension` folder.
 
-## Usar una habilidad
+## Use a skill
 
-Cada descarga es una carpeta:
+Each download is a folder:
 
 ```
 registrar-pedido-portal/
@@ -41,52 +41,52 @@ registrar-pedido-portal/
     └── package.json
 ```
 
-Cópiala a `~/.claude/skills/` para Claude Code o a `~/.openclaw/workspace/skills/` para OpenClaw. También se puede ejecutar sin agente:
+Copy it to `~/.claude/skills/` for Claude Code or to `~/.openclaw/workspace/skills/` for OpenClaw. It can also be run without an agent:
 
 ```bash
 cd scripts && npm install && npx playwright install chromium && cd ..
 node scripts/run.mjs --set cliente='Café Tres Ríos' --set cantidad=9
 ```
 
-El script responde en JSON. Sale con 0 si terminó, 1 si faltan datos, 2 si un paso falló y 3 si necesita permiso. Cuando un paso falla entrega la captura y el punto exacto, y `SKILL.md` le pide al agente seguir desde ahí con sus propias herramientas de navegador.
+The script answers in JSON. It exits with 0 if it finished, 1 if data is missing, 2 if a step failed and 3 if it needs permission. When a step fails it provides the screenshot and the exact point, and `SKILL.md` asks the agent to continue from there with its own browser tools.
 
-## Cómo decide
+## How it decides
 
-- **Qué paso explica cada frase.** Cada frase va al paso que estaba empezando o al siguiente. La primera, si suena a objetivo («voy a…»), describe la tarea completa.
-- **Qué valores cambian.** Lo escrito y lo elegido se vuelve parámetro, salvo que digas que es fijo («siempre pongo lo mismo»). Se corrige con una casilla.
-- **Qué elemento tocar.** Usa el atributo de prueba, el rol con su nombre accesible, la etiqueta y, al final, la posición. Si un botón se repite en una tabla, recuerda el texto de su fila. Si el elemento depende de un parámetro, nunca recurre a la posición, para no tocar la fila de otra persona.
-- **Cuándo pedir permiso.** Los clics que pagan, envían, borran, confirman o publican detienen el script hasta recibir `--yes`.
+- **Which step each sentence explains.** Each sentence goes to the step that was starting or to the next one. The first one, if it sounds like a goal ("voy a…", I'm going to…), describes the whole task.
+- **Which values change.** Whatever is typed or selected becomes a parameter, unless you say it is fixed ("siempre pongo lo mismo", I always enter the same). You can correct it with a checkbox.
+- **Which element to touch.** It uses the test attribute, the role with its accessible name, the label and, last, the position. If a button repeats in a table, it remembers the text of its row. If the element depends on a parameter, it never falls back to the position, so it doesn't touch another person's row.
+- **When to ask for permission.** Clicks that pay, send, delete, confirm or publish stop the script until it receives `--yes`.
 
-## Privacidad
+## Privacy
 
-- Las contraseñas, códigos y datos de tarjeta se detectan por el tipo y el nombre del campo. Su valor no se guarda; al ejecutar se pasa en una variable `SKILL_<NOMBRE>`. La detección es por reglas, así que revisa los parámetros antes de compartir una habilidad.
-- La narración sí se conserva, incluido cualquier secreto que digas en voz alta.
-- La transcripción usa la API de voz del navegador. En Chrome, el audio pasa por el servicio de Google.
-- La extensión pide acceso a los sitios al grabar y solo registra la pestaña elegida y las que se abran desde ella.
-- La web no tiene servidor ni base de datos.
+- Passwords, codes and card data are detected by the field's type and name. Their value is not saved; when running, it is passed in a `SKILL_<NAME>` variable. Detection is rule-based, so review the parameters before sharing a skill.
+- The narration is kept, including any secret you say out loud.
+- Transcription uses the browser's speech API. In Chrome, the audio goes through Google's service.
+- The extension asks for access to sites when recording and only captures the chosen tab and the ones opened from it.
+- The web page has no server or database.
 
-## Pulir con Claude (opcional)
+## Polish with Claude (optional)
 
-La web puede pedir a Claude (`claude-opus-5-6`) que reescriba los textos y decida mejor qué cambia. Usa la clave de API de quien la escribe, que va directo del navegador a Anthropic y no se guarda. Claude solo puede cambiar textos y marcas: no toca elementos ni valores, y no puede quitar un permiso. Si el modelo rechaza la solicitud, la API la reintenta con otro modelo de Claude (`fallbacks`).
+The web page can ask Claude (`claude-opus-5-6`) to rewrite the texts and better decide what changes. It uses the API key of whoever types it in, which goes straight from the browser to Anthropic and is not saved. Claude can only change texts and flags: it does not touch elements or values, and it cannot remove a permission. If the model refuses the request, the API retries it with another Claude model (`fallbacks`).
 
-## Pruebas
+## Tests
 
 ```bash
-npm test           # compilador, grabador, narración y límites del pulido
-npm run test:e2e   # navegador real; antes: npx playwright install chromium
+npm test           # compiler, recorder, narration and polishing limits
+npm run test:e2e   # real browser; first: npx playwright install chromium
 ```
 
-Las de extremo a extremo graban en el portal y en un sitio con sesión usando la extensión, descargan la habilidad, la descomprimen y la ejecutan con otros valores. También comprueban que la contraseña no aparezca en ningún lado y que un cambio en la página produzca un error claro. Con `CHROMIUM_PATH` se usa un Chromium ya instalado.
+The end-to-end tests record in the portal and on a site with a login using the extension, download the skill, unzip it and run it with other values. They also check that the password does not appear anywhere and that a change in the page produces a clear error. With `CHROMIUM_PATH`, an already installed Chromium is used.
 
-No están automatizados el micrófono real, el aviso de permisos de Chrome ni la llamada a la API de Anthropic.
+The real microphone, Chrome's permission prompt and the call to the Anthropic API are not automated.
 
-## Despliegue
+## Deployment
 
-Está en Vercel y cada push a `main` se publica solo. Para desplegar una copia, impórtala en [vercel.com/new](https://vercel.com/new): `vercel.json` ya trae el comando, la carpeta de salida y las cabeceras de seguridad. No hay variables de entorno.
+It is on Vercel and every push to `main` is published automatically. To deploy a copy, import it at [vercel.com/new](https://vercel.com/new): `vercel.json` already has the command, the output folder and the security headers. There are no environment variables.
 
-## Límites conocidos
+## Known limits
 
-- No graba dentro de iframes, ni arrastrar y soltar, ni atajos de teclado aparte de Enter y Escape.
-- Los archivos que se suben quedan como parámetro con la ruta.
-- Los sitios con CAPTCHA o verificación en dos pasos necesitan a una persona, o una sesión abierta con `--profile` o `--cdp`.
-- La extensión no está publicada en Chrome Web Store.
+- It does not record inside iframes, drag and drop, or keyboard shortcuts other than Enter and Escape.
+- Uploaded files become a parameter with the path.
+- Sites with CAPTCHA or two-step verification need a person, or an open session with `--profile` or `--cdp`.
+- The extension is not published on the Chrome Web Store.
